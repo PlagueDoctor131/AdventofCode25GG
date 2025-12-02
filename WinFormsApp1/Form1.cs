@@ -16,20 +16,20 @@ namespace WinFormsApp1
                 new[] { "\r\n", "\n" },
                 StringSplitOptions.RemoveEmptyEntries);
 
-            int position = 50;//because it starts at 50
+            int position = 50; //dial starts at 50
             int hitZeroCount = 0;
             int crossedZeroCount = 0;
 
             foreach (string word in words)
             {
-                char dir = word[0];
-                int steps = int.Parse(word.Substring(1));
-                int stepDir = (dir == 'R') ? 1 : -1;
+                char first = word[0];//checks first character for R or L
+                int steps = int.Parse(word.Substring(1));//checks the rest of the word after first character
+                int stepfirst = (first == 'R') ? 1 : -1;
 
-                // walk the dial one step at a time
+                
                 for (int i = 0; i < steps; i++)
                 {
-                    position = (position + stepDir + 100) % 100;  // wrap 0–99
+                    position = (position + stepfirst + 100) % 100;
 
                     if (position == 0)
                     {
