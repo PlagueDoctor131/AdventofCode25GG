@@ -52,14 +52,14 @@ namespace WinFormsApp1
             int L = s.Length;
 
             
-            for (int lenX = 1; lenX <= L / 2; lenX++)
+            for (int len = 1; len <= L / 2; len++)
             {
-                if (L % lenX != 0)
+                if (L % len != 0)
                     continue; 
 
-                string chunk = s.Substring(0, lenX);
+                string chunk = s.Substring(0, len);
 
-                int repeats = L / lenX;
+                int repeats = L / len;
                 StringBuilder sb = new StringBuilder(L);
                 for (int i = 0; i < repeats; i++)
                     sb.Append(chunk);
